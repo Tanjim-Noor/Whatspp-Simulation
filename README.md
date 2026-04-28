@@ -14,7 +14,7 @@ A fast and lightweight backend simulating a WhatsApp conversational agent routin
    python -m venv venv
    # Windows: .\venv\Scripts\activate
    # Mac/Linux: source venv/bin/activate
-   pip install fastapi uvicorn pydantic python-dotenv langchain-core langchain-ollama
+   pip install -r requirements.txt
    ```
 
 2. **Setup the LLM via Ollama:**

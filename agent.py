@@ -64,7 +64,12 @@ def get_reply(message: str) -> tuple[str, str]:
         reply = str(raw_reply).strip()
     except Exception as e:
         logger.error(f"Error during OllamaLLM generation: {e}")
-        # Graceful fallback response as specified by the plan
-        reply = "I'm sorry, I'm having trouble processing that right now. Could you please try again later?"
+        # Graceful fallback response by agent type
+        if agent_type == "sales":
+            reply = "Thanks for your interest. Can you share what you are looking for?"
+        elif agent_type == "support":
+            reply = "Sorry you are facing this issue. Can you describe it a bit more?"
+        else:
+            reply = "Happy to help. What would you like to know?"
         
     return agent_type, reply
